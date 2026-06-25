@@ -1,0 +1,8 @@
+C001|Ananya Gupta|ananya.gupta@example.com|Java;SQL;Spring Boot;DSA|3|900000
+C002|Vikram Singh|vikram.singh@example.com|Python;Machine Learning;SQL;Data Analysis|4|1200000
+C003|Meera Krishnan|meera.krishnan@example.com|React;JavaScript;HTML;CSS|2|750000
+C004|Arjun Patel|arjun.patel@example.com|Java;Microservices;AWS;Docker|5|1500000
+C005|Nisha Reddy|nisha.reddy@example.com|Testing;Selenium;Java;API Testing|3|850000
+C006|Rahul Verma|rahul.verma@example.com|Node.js;MongoDB;Express;React|4|1100000
+C007|Ishita Das|ishita.das@example.com|Data Structures;Java;Algorithms;SQL|1|600000
+C008|Siddharth Rao|siddharth.rao@example.com|Cybersecurity;Networking;Linux;Python|5|1400000

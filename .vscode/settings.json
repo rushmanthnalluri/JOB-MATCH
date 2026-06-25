@@ -1,0 +1,21 @@
+{
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.project.sourcePaths": [
+        "src"
+    ],
+    "java.project.outputPath": "out",
+    "files.exclude": {
+        "algorithms": true,
+        "graphs": true,
+        "models": true,
+        "sorting": true,
+        "trees": true
+    },
+    "search.exclude": {
+        "algorithms": true,
+        "graphs": true,
+        "models": true,
+        "sorting": true,
+        "trees": true
+    }
+}

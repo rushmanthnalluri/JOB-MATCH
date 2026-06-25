@@ -1,0 +1,6 @@
+J001|E001|Java Backend Developer|Infosys Digital|Java;Spring Boot;SQL;DSA|800000|1300000|Bengaluru|2026-06-20
+J002|E002|Data Analyst|Tata Consultancy Services|Python;SQL;Data Analysis;Machine Learning|700000|1150000|Pune|2026-06-21
+J003|E003|Frontend Engineer|Flipkart|React;JavaScript;HTML;CSS|750000|1250000|Bengaluru|2026-06-22
+J004|E004|Full Stack Developer|Zoho Corporation|Node.js;React;MongoDB;Express|900000|1450000|Chennai|2026-06-23
+J005|E005|Security Engineer|HDFC Bank|Cybersecurity;Networking;Linux;Python|1000000|1600000|Mumbai|2026-06-24
+J006|E001|Cloud Java Engineer|Infosys Digital|Java;Microservices;AWS;Docker|1100000|1800000|Hyderabad|2026-06-25

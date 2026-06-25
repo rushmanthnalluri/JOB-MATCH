@@ -1,0 +1,6 @@
+E001|Aarav Sharma|Infosys Digital|aarav.sharma@infosys.example|Information Technology
+E002|Priya Nair|Tata Consultancy Services|priya.nair@tcs.example|Consulting
+E003|Rohan Mehta|Flipkart|rohan.mehta@flipkart.example|E-Commerce
+E004|Sneha Iyer|Zoho Corporation|sneha.iyer@zoho.example|SaaS
+E005|Karan Malhotra|HDFC Bank|karan.malhotra@hdfcbank.example|Banking
+E006|RUSHMANTH|GOOGLE|DEMO@GMAIL..COM|IT

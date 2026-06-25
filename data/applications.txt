@@ -1,0 +1,7 @@
+C001|J001|Shortlisted|100
+C002|J002|Applied|100
+C003|J003|Shortlisted|100
+C004|J006|Interview Scheduled|100
+C005|J001|Applied|25
+C006|J004|Shortlisted|100
+C008|J005|Interview Scheduled|100

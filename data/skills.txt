@@ -1,0 +1,8 @@
+S001|Java|Programming|Spring Boot;DSA;Microservices
+S002|Python|Programming|Machine Learning;Data Analysis;Cybersecurity
+S003|React|Frontend|JavaScript;HTML;CSS
+S004|SQL|Database|Data Analysis;Java;Python
+S005|AWS|Cloud|Docker;Microservices;Linux
+S006|Cybersecurity|Security|Networking;Linux;Python
+S007|MongoDB|Database|Node.js;Express;React
+S008|DSA|Computer Science|Java;Algorithms;Data Structures
