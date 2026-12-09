@@ -1,0 +1,456 @@
+openapi: 3.0.3
+info:
+  title: JobMatch API
+  version: 1.0.0
+  description: REST API contract for the JobMatch recruitment manager.
+servers:
+  - url: http://localhost:8080/api
+    description: Local backend server
+tags:
+  - name: Employers
+  - name: Candidates
+  - name: Jobs
+  - name: Applications
+  - name: Skills
+  - name: Admin
+paths:
+  /employers:
+    get:
+      tags: [Employers]
+      summary: List employers
+      responses:
+        "200":
+          description: Employers returned successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Employer"
+    post:
+      tags: [Employers]
+      summary: Create an employer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EmployerInput"
+      responses:
+        "201":
+          description: Employer created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Employer"
+  /employers/{id}:
+    get:
+      tags: [Employers]
+      summary: Get an employer
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Employer returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Employer"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /candidates:
+    get:
+      tags: [Candidates]
+      summary: List candidates
+      parameters:
+        - name: skill
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Optional skill filter.
+      responses:
+        "200":
+          description: Candidates returned successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Candidate"
+    post:
+      tags: [Candidates]
+      summary: Create a candidate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CandidateInput"
+      responses:
+        "201":
+          description: Candidate created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Candidate"
+  /candidates/{id}:
+    get:
+      tags: [Candidates]
+      summary: Get a candidate
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Candidate returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Candidate"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /jobs:
+    get:
+      tags: [Jobs]
+      summary: List jobs
+      parameters:
+        - name: minSalary
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+        - name: maxSalary
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+        - name: location
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Jobs returned successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Job"
+    post:
+      tags: [Jobs]
+      summary: Create a job
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobInput"
+      responses:
+        "201":
+          description: Job created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+  /jobs/{id}:
+    get:
+      tags: [Jobs]
+      summary: Get a job
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Job returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /jobs/{id}/ranked-candidates:
+    get:
+      tags: [Jobs]
+      summary: Rank candidates for a job
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Ranked candidates returned successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CandidateRanking"
+  /applications:
+    get:
+      tags: [Applications]
+      summary: List applications
+      parameters:
+        - name: candidateId
+          in: query
+          required: false
+          schema:
+            type: string
+          example: C001
+      responses:
+        "200":
+          description: Applications returned successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Application"
+    post:
+      tags: [Applications]
+      summary: Create an application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicationInput"
+      responses:
+        "201":
+          description: Application created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "409":
+          description: Candidate already applied to this job.
+  /skills:
+    get:
+      tags: [Skills]
+      summary: List skills
+      responses:
+        "200":
+          description: Skills returned successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Skill"
+  /admin/stats:
+    get:
+      tags: [Admin]
+      summary: Get dashboard statistics
+      responses:
+        "200":
+          description: Dashboard statistics returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+      example: C001
+  responses:
+    NotFound:
+      description: Resource not found.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Employer:
+      allOf:
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: string
+              example: E001
+        - $ref: "#/components/schemas/EmployerInput"
+    EmployerInput:
+      type: object
+      required: [name, company, email, industry]
+      properties:
+        name:
+          type: string
+          example: Aarav Sharma
+        company:
+          type: string
+          example: Infosys Digital
+        email:
+          type: string
+          format: email
+          example: aarav.sharma@infosys.example
+        industry:
+          type: string
+          example: Information Technology
+    Candidate:
+      allOf:
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: string
+              example: C001
+        - $ref: "#/components/schemas/CandidateInput"
+    CandidateInput:
+      type: object
+      required: [name, email, skills, experience, expectedSalary]
+      properties:
+        name:
+          type: string
+          example: Ananya Gupta
+        email:
+          type: string
+          format: email
+          example: ananya.gupta@example.com
+        skills:
+          type: array
+          items:
+            type: string
+          example: [Java, SQL, Spring Boot, DSA]
+        experience:
+          type: integer
+          minimum: 0
+          example: 3
+        expectedSalary:
+          type: integer
+          minimum: 0
+          example: 900000
+    Job:
+      allOf:
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: string
+              example: J001
+        - $ref: "#/components/schemas/JobInput"
+    JobInput:
+      type: object
+      required: [employerId, title, company, requiredSkills, minSalary, maxSalary, location, postedDate]
+      properties:
+        employerId:
+          type: string
+          example: E001
+        title:
+          type: string
+          example: Java Backend Developer
+        company:
+          type: string
+          example: Infosys Digital
+        requiredSkills:
+          type: array
+          items:
+            type: string
+          example: [Java, Spring Boot, SQL, DSA]
+        minSalary:
+          type: integer
+          minimum: 0
+          example: 800000
+        maxSalary:
+          type: integer
+          minimum: 0
+          example: 1300000
+        location:
+          type: string
+          example: Bengaluru
+        postedDate:
+          type: string
+          format: date
+          example: 2026-06-20
+    Application:
+      allOf:
+        - $ref: "#/components/schemas/ApplicationInput"
+        - type: object
+          required: [matchScore]
+          properties:
+            matchScore:
+              type: integer
+              minimum: 0
+              maximum: 100
+              example: 100
+    ApplicationInput:
+      type: object
+      required: [candidateId, jobId, status]
+      properties:
+        candidateId:
+          type: string
+          example: C001
+        jobId:
+          type: string
+          example: J001
+        status:
+          type: string
+          enum: [Applied, Shortlisted, Interview Scheduled, Rejected, Hired]
+          example: Applied
+    Skill:
+      type: object
+      required: [id, name, category, related]
+      properties:
+        id:
+          type: string
+          example: S001
+        name:
+          type: string
+          example: Java
+        category:
+          type: string
+          example: Programming
+        related:
+          type: array
+          items:
+            type: string
+          example: [Spring Boot, DSA, Microservices]
+    CandidateRanking:
+      type: object
+      required: [rank, candidate, matchScore]
+      properties:
+        rank:
+          type: integer
+          minimum: 1
+          example: 1
+        candidate:
+          $ref: "#/components/schemas/Candidate"
+        matchScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+          example: 100
+    AdminStats:
+      type: object
+      required: [employers, candidates, jobs, applications, skills, averageMatchScore]
+      properties:
+        employers:
+          type: integer
+          example: 6
+        candidates:
+          type: integer
+          example: 8
+        jobs:
+          type: integer
+          example: 6
+        applications:
+          type: integer
+          example: 7
+        skills:
+          type: integer
+          example: 8
+        averageMatchScore:
+          type: number
+          format: double
+          example: 89.3
+    Error:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          example: Resource not found.

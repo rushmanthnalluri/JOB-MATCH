@@ -144,8 +144,8 @@ public class JobMatchGUI extends JFrame {
         JButton save = primaryButton("Save");
         save.addActionListener(e -> {
             Main.saveData();
-            setStatus("Saved data to the data folder.");
-            message("Saved", "Data saved to the data folder.");
+            setStatus("Saved data.");
+            message("Saved", "Data saved.");
         });
 
         JButton reload = secondaryButton("Reload");

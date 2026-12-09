@@ -1,6 +1,8 @@
 import algorithms.*;
+import db.DatabaseStore;
 import graphs.*;
 import java.io.*;
+import java.sql.SQLException;
 import java.util.*;
 import models.*;
 import sorting.*;
@@ -337,14 +339,40 @@ public class Main {
     
     static void loadData() {
         System.out.println("  Loading data...");
+        if (DatabaseStore.isConfigured()) {
+            try {
+                DatabaseStore.loadAll(employers, candidates, jobs, applications, skills);
+                System.out.println("  Data loaded from PostgreSQL.");
+                if (isDatabaseEmpty()) {
+                    System.out.println("  PostgreSQL database is empty. Seeding it from data files...");
+                    loadFileData();
+                    DatabaseStore.saveAll(employers, candidates, jobs, applications, skills);
+                    System.out.println("  Starter data saved to PostgreSQL.");
+                }
+            } catch (SQLException | RuntimeException e) {
+                System.out.println("  [WARN] Database load failed: " + e.getMessage());
+                System.out.println("  Loading data files instead.");
+                loadFileData();
+            }
+        } else {
+            loadFileData();
+        }
+        System.out.println("  Data loaded.");
+        TreeStructures.loadCandidatesIntoBST(candidates);
+        TreeStructures.loadJobsIntoAVL(jobs);
+    }
+
+    static void loadFileData() {
         loadEmployers();
         loadCandidates();
         loadJobs();
         loadApplications();
         loadSkills();
-        System.out.println("  Data loaded.");
-        TreeStructures.loadCandidatesIntoBST(candidates);
-        TreeStructures.loadJobsIntoAVL(jobs);
+    }
+
+    static boolean isDatabaseEmpty() {
+        return employers.isEmpty() && candidates.isEmpty() && jobs.isEmpty()
+                && applications.isEmpty() && skills.isEmpty();
     }
 
     static void loadEmployers() {
@@ -429,11 +457,25 @@ public class Main {
     
     
     static void saveData() {
+        if (DatabaseStore.isConfigured()) {
+            try {
+                DatabaseStore.saveAll(employers, candidates, jobs, applications, skills);
+                System.out.println("  Data saved to PostgreSQL.");
+                return;
+            } catch (SQLException | RuntimeException e) {
+                System.out.println("  [WARN] Database save failed: " + e.getMessage());
+                System.out.println("  Saving data files instead.");
+            }
+        }
+        saveFileData();
+        System.out.println("  Data saved.");
+    }
+
+    static void saveFileData() {
         saveEmployers();
         saveCandidates();
         saveJobs();
         saveApplications();
-        System.out.println("  Data saved.");
     }
 
     static void saveEmployers() {
